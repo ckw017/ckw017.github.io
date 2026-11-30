@@ -1,0 +1,11 @@
+{% comment %}
+  Post/portfolio thumbnail. Renders a looping, muted, autoplaying <video> for
+  .mp4/.webm sources (an <img> can't play video) and a plain <img> otherwise.
+  Usage: {% include thumb.html src=post.img class="post-preview" attrs='width="100"' %}
+{% endcomment %}
+{% assign thumb_ext = include.src | split: "." | last | downcase %}
+{% if thumb_ext == "mp4" or thumb_ext == "webm" %}
+<video {% if include.class %}class="{{ include.class }}" {% endif %}src="{{ include.src }}" autoplay loop muted playsinline {{ include.attrs }}></video>
+{% else %}
+<img {% if include.class %}class="{{ include.class }}" {% endif %}src="{{ include.src }}" {{ include.attrs }}>
+{% endif %}

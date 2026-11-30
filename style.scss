@@ -143,11 +143,11 @@ du {
   text-decoration-style: double;
 }
 
-img {
+img, video {
   max-width: 100%;
 }
 
-img.post-preview {
+img.post-preview, video.post-preview {
     width: calc(50px + 10vw);
     max-width: 150px;
     height: auto;
@@ -158,7 +158,7 @@ img.post-preview {
 	transition: transform 0.2s ease-out;
 }
 
-img.post-preview:hover {
+img.post-preview:hover, video.post-preview:hover {
   -webkit-transform:scale(1.05); /* Safari and Chrome */
   -moz-transform:scale(1.05); /* Firefox */
   -ms-transform:scale(1.05); /* IE 9 */
@@ -270,6 +270,32 @@ div.flex-container {
 div.text-preview {
    margin-left: 10px;
    width: auto;
+}
+
+// Post pages: on narrow screens put the thumbnail above the headline
+// instead of squashing it.
+div.flex-container.thumb-above-mobile {
+  @include mobile {
+    flex-direction: column;
+
+    > a {
+      display: block;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    > a img, > a video {
+      display: block;
+      width: 80%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    div.text-preview {
+      margin-left: 0;
+      text-align: center;
+    }
+  }
 }
 
 nav {

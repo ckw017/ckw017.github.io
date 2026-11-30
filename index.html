@@ -24,7 +24,7 @@ layout: default
 			  <div class="flex-container">
           {% if post.img %}
           <a href="{{ site.baseurl }}{{ post.url }}">
-            <img class="post-preview" src="{{ post.img }}">
+            {% include thumb.html src=post.img class="post-preview" %}
           </a>
           {% endif %}
           <div class="text-preview">
@@ -56,7 +56,7 @@ layout: default
 			  <div class="flex-container">
           {% if post.img %}
           <a href="{{ site.baseurl }}{{ post.url }}">
-            <img class="post-preview" src="{{ post.img }}">
+            {% include thumb.html src=post.img class="post-preview" %}
           </a>
           {% endif %}
           <div class="text-preview">

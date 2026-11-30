@@ -3,10 +3,10 @@ layout: default
 ---
 
 <article class="post">
-    <div class="flex-container">
+    <div class="flex-container thumb-above-mobile">
       {% if page.img %}
       <a href="{{ page.img }}">
-        <img src="{{ page.img }}" width="100" height=auto>
+        {% include thumb.html src=page.img attrs='width="100" height=auto' %}
       </a>
       {% endif %}
       <div class="text-preview">

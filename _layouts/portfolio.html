@@ -2,7 +2,7 @@
     <div class="flex-container">
         {% if page.img %}
             <a href="{{ site.baseurl }}{{ page.src }}">
-                <img class="post-preview" src="{{ page.img }}" width="150" height="150">
+                {% include thumb.html src=page.img class="post-preview" attrs='width="150" height="150"' %}
             </a>
         {% endif%}
         <div class="text-preview">
